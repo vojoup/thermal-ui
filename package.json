@@ -2,12 +2,29 @@
   "name": "@vojoup/thermal-ui",
   "version": "0.0.0",
   "description": "The Thermal colour palette for web UIs, as Tailwind v4 CSS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vojoup/thermal-ui.git"
+  },
   "type": "module",
+  "exports": {
+    ".": {
+      "style": "./dist/thermal.css",
+      "default": "./dist/thermal.css"
+    }
+  },
+  "style": "./dist/thermal.css",
+  "files": [
+    "dist/thermal.css",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "sync-palette": "node scripts/sync-palette.ts",
     "build": "node scripts/build.ts",
     "typecheck": "tsc",
-    "test": "tsc && node scripts/build.ts && node --test"
+    "test": "tsc && node scripts/build.ts && node --test",
+    "prepack": "node scripts/build.ts"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
