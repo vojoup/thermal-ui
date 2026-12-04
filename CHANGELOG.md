@@ -6,7 +6,7 @@ All notable changes to `@vojoup/thermal-ui` are recorded here. The format follow
 Role is major, adding a Role or Flavour is minor, and a re-sync from Thermal or a
 Role mapping change is patch.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-04
 
 Synced Thermal v1.0.1.
 
