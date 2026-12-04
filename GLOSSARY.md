@@ -12,9 +12,22 @@ Some Role names, such as `surface` and `accent`, use words Thermal's glossary av
 
 The Roles are:
 
-- Smoke: `canvas`, `surface`, `surface-sunken`, `surface-hover`, `selection`
-- Legends: `fg`, `fg-strong`, `fg-muted`, `fg-subtle`, `line`, `line-strong`
+- Surfaces: `canvas`, `surface`, `surface-sunken`, `surface-hover`, `selection`
+- Text: `fg`, `fg-strong`, `fg-muted`, `fg-subtle`
+- Lines: `line`, `line-strong`
 - Heat: `accent`, `link`, `danger`, `warning`, `info`, `success`
+
+**Surface Role**:
+A Role for a background that other Roles are drawn on. Each one stands for a Smoke colour.
+_Avoid_: Background Role, Smoke Role
+
+**Text Role**:
+A Role used as the colour of text on a Surface Role. That covers `fg`, `fg-strong`, `fg-muted` and `fg-subtle`, and a Heat Role whenever it colours text.
+_Avoid_: Foreground Role
+
+**Line Role**:
+A Role for borders and dividers drawn on a Surface Role.
+_Avoid_: Border Role
 
 **Raw palette**:
 Thermal's colours under their own names, for when no Role fits.

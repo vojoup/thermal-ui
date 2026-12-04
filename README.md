@@ -47,6 +47,11 @@ A Role names what a colour does, such as `canvas` or `danger`. Each Role is a Ta
 
 `fg-subtle` is too faint for text people need to read. Use it for placeholders and disabled text only.
 
+In every Flavour, `fg`, `fg-strong`, `fg-muted` and the Heat Roles meet WCAG's 4.5:1 as text on `canvas`, `surface` and `surface-sunken`, and placeholders in `fg-subtle` meet 3:1 there. Two rules keep it that way in your UI:
+
+- **Selected and hovered items use `fg` or `fg-strong`.** `fg-muted` and the Heat Roles are not readable enough on `selection` and `surface-hover`.
+- **Don't rely on a border to show where a control is.** `line` and `line-strong` are decorative and have no contrast floor. Give a control a fill, a label or a placeholder.
+
 ## Raw palette
 
 Thermal's colours are also available under their own names, prefixed with `thermal-`: `bg-thermal-violet`, `text-thermal-glow`. Underscores become hyphens, so `bg_alt` is `thermal-bg-alt`. The values are CSS variables named `--thermal-*`.
