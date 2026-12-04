@@ -1,7 +1,8 @@
 name: Publish
 
 # Pushing a v* tag publishes @vojoup/thermal-ui to npm, with provenance. npm
-# trusts this workflow through trusted publishing (OIDC), so there is no token.
+# trusts this workflow through trusted publishing (OIDC). The first release
+# uses a temporary token instead (see the publish step).
 
 on:
   push:
@@ -35,3 +36,8 @@ jobs:
       - run: pnpm test
       # prepack rebuilds dist/thermal.css, so the tarball holds the CSS just tested.
       - run: npm publish --provenance --access public
+        env:
+          # First release only: npm trusts this workflow only once the package
+          # exists. Remove after the trusted publisher is set up and the token
+          # is revoked.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
