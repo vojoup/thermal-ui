@@ -2,8 +2,6 @@
 
 The [Thermal](https://github.com/vojoup/thermal) colour palette for web UIs, as Tailwind v4 colours: `@vojoup/thermal-ui`.
 
-Not published yet.
-
 ## Setup
 
 ```sh

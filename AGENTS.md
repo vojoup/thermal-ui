@@ -15,3 +15,7 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`. Thermal's `GLOSSARY.md` and ADRs define the shared terms (Palette, Flavour, Port, …).
+
+### Releasing
+
+Pushing a `v*` tag publishes to npm. To cut a release, follow `docs/agents/release.md`.
