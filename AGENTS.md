@@ -18,4 +18,4 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 ### Releasing
 
-Pushing a `v*` tag publishes to npm. To cut a release, follow `docs/agents/release.md`.
+Pushing a `v*` tag publishes to npm. To cut a release, use the shared `release` skill; `docs/agents/release.md` is its config.
