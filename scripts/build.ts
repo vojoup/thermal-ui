@@ -3,8 +3,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { ColourName, Palette } from "./palette.ts";
 
-const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
+const root = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const PALETTE_FILE = root("palette.json");
 const OUT_FILE = root("dist/thermal.css");
 const DEFAULT_FLAVOUR = "smoky";
@@ -12,18 +13,15 @@ const DEFAULT_FLAVOUR = "smoky";
 /** Role ← Thermal colour. */
 const ROLES = {
   canvas: "bg",
-};
+} as const satisfies Record<string, ColourName>;
 
-const palette = JSON.parse(readFileSync(PALETTE_FILE, "utf8"));
+// Seam: the vendored file is checked against the tag when it is synced.
+const palette = JSON.parse(readFileSync(PALETTE_FILE, "utf8")) as Palette;
 const colours = palette.flavours[DEFAULT_FLAVOUR];
 
-for (const [role, name] of Object.entries(ROLES)) {
-  if (!(name in colours)) throw new Error(`Role ${role} points at ${name}, which is not in the palette`);
-}
-
 /** Thermal names use snake_case; CSS and Tailwind names use kebab-case. */
-const cssName = (name) => name.replaceAll("_", "-");
-const rawVar = (name) => `--thermal-${cssName(name)}`;
+const cssName = (name: string) => name.replaceAll("_", "-");
+const rawVar = (name: string) => `--thermal-${cssName(name)}`;
 
 const themeColours = [
   ...Object.entries(ROLES).map(([role, name]) => `  --color-${role}: var(${rawVar(name)});`),

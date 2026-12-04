@@ -4,12 +4,15 @@
   "description": "The Thermal colour palette for web UIs, as Tailwind v4 CSS.",
   "type": "module",
   "scripts": {
-    "sync-palette": "node scripts/sync-palette.js",
-    "build": "node scripts/build.js",
-    "test": "node scripts/build.js && node --test"
+    "sync-palette": "node scripts/sync-palette.ts",
+    "build": "node scripts/build.ts",
+    "typecheck": "tsc",
+    "test": "tsc && node scripts/build.ts && node --test"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "@types/node": "^26.6.11",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }

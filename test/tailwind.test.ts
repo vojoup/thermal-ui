@@ -12,7 +12,7 @@ const compiled = execFileSync("node_modules/.bin/tailwindcss", ["--input", "test
 });
 
 /** The declarations of the rule for `selector`, or undefined if there is none. */
-function rule(selector) {
+function rule(selector: string) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return compiled.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1];
 }

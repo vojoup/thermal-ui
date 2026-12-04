@@ -5,6 +5,7 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import type { Palette } from "./palette.ts";
 
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PALETTE_FILE = "palette.json";
@@ -21,9 +22,10 @@ if (!response.ok) {
 }
 
 const text = await response.text();
-let version;
+let version: unknown;
 try {
-  ({ version } = JSON.parse(text));
+  // Seam: data from outside. Only the version is trusted, and only once it matches the tag.
+  ({ version } = JSON.parse(text) as Partial<Palette>);
 } catch {
   fail(`palette.json at Thermal ${tag} is not valid JSON: ${url}`);
 }
@@ -42,7 +44,7 @@ execFileSync("git", ["commit", "--message", `Sync palette from Thermal ${tag}`, 
   stdio: "inherit",
 });
 
-function fail(message) {
+function fail(message: string): never {
   console.error(message);
   process.exit(1);
 }
