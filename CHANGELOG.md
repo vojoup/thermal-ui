@@ -7,7 +7,9 @@ package is beta: removing or renaming a Role is minor, and everything else is
 patch. From 1.0.0, removing or renaming a Role is major, adding a Role or Flavour
 is minor, and a re-sync from Thermal or a Role mapping change is patch.
 
-## [0.2.0] - Unreleased
+## [0.1.1] - 2026-12-18
+
+Synced Thermal v1.0.1.
 
 ### Added
 
