@@ -7,6 +7,14 @@ package is beta: removing or renaming a Role is minor, and everything else is
 patch. From 1.0.0, removing or renaming a Role is major, adding a Role or Flavour
 is minor, and a re-sync from Thermal or a Role mapping change is patch.
 
+## [0.2.0] - Unreleased
+
+### Added
+
+- The `suggestion` Role, standing for `violet`: a value the app proposes and
+  the user hasn't confirmed yet. As text it meets 4.5:1 on `canvas`, `surface`
+  and `surface-sunken`, in every Flavour.
+
 ## [0.1.0] - 2026-12-04
 
 Synced Thermal v1.0.1.

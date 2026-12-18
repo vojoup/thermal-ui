@@ -21,7 +21,7 @@ const pairsOf = (floor: number, roles: readonly string[], surfaces: readonly str
 /** The pairs of a Role on a Surface Role that a UI can draw, each with its floor. */
 const PAIRS = [
   // Text Roles, Heat included, on the Surface Roles that are not a hover or selected state.
-  ...pairsOf(TEXT_FLOOR, ["fg", "fg-strong", "fg-muted", "accent", "link", "danger", "warning", "info", "success"], RESTING_SURFACES),
+  ...pairsOf(TEXT_FLOOR, ["fg", "fg-strong", "fg-muted", "accent", "link", "danger", "warning", "info", "success", "suggestion"], RESTING_SURFACES),
   // Selected and hovered items use only fg and fg-strong.
   ...pairsOf(TEXT_FLOOR, ["fg", "fg-strong"], HOVER_AND_SELECTED_SURFACES),
   // fg-subtle as a placeholder. Disabled text has no floor.

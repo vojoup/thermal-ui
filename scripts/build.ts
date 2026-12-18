@@ -29,6 +29,7 @@ const ROLES = {
   warning: "flare",
   info: "cold",
   success: "frost",
+  suggestion: "violet",
 } as const satisfies Record<string, ColourName>;
 
 /**
