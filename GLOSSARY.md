@@ -15,7 +15,7 @@ The Roles are:
 - Surfaces: `canvas`, `surface`, `surface-sunken`, `surface-hover`, `selection`
 - Text: `fg`, `fg-strong`, `fg-muted`, `fg-subtle`
 - Lines: `line`, `line-strong`
-- Heat: `accent`, `link`, `danger`, `warning`, `info`, `success`
+- Heat: `accent`, `link`, `danger`, `warning`, `info`, `success`, `suggestion`
 
 **Surface Role**:
 A Role for a background that other Roles are drawn on. Each one stands for a Smoke colour.

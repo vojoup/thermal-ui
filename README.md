@@ -40,6 +40,7 @@ A Role names what a colour does, such as `canvas` or `danger`. Each Role is a Ta
 | `warning` | `flare` | Warnings |
 | `info` | `cold` | Information |
 | `success` | `frost` | Success |
+| `suggestion` | `violet` | Values the app proposes and the user hasn't confirmed yet |
 
 **Use Roles first.** Fall back to the raw palette only when no Role fits.
 

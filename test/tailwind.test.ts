@@ -42,6 +42,7 @@ const EXPECTED_ROLES = {
   warning: { raw: "flare", utility: "text" },
   info: { raw: "cold", utility: "text" },
   success: { raw: "frost", utility: "text" },
+  suggestion: { raw: "violet", utility: "text" },
 } as const satisfies Record<string, { raw: string; utility: "bg" | "text" | "border" }>;
 
 const PROPERTY = { bg: "background-color", text: "color", border: "border-color" } as const;
